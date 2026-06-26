@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Date Invitation</title>
+<style>
+body{margin:0;font-family:Arial;background:linear-gradient(135deg,#ffdde1,#ee9ca7);display:flex;justify-content:center;align-items:center;height:100vh}
+.card{background:#fff;padding:30px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.2);max-width:420px;text-align:center}
+button{padding:12px 22px;margin:10px;border:none;border-radius:30px;font-size:18px;cursor:pointer}
+.y{background:#ff4d6d;color:#fff}.n{background:#ddd}
+.hidden{display:none}input,textarea{width:95%;padding:10px;margin:8px;border-radius:8px;border:1px solid #ccc}
+</style></head><body>
+<div class="card">
+<div id="q">
+<h1>💖 One Question...</h1>
+<p>Will you go on a date with me?</p>
+<button class="y" onclick="yes()">❤️ Yes</button>
+<button class="n" onclick="nope()">🙈 No</button>
+</div>
+<div id="f" class="hidden">
+<h2>🎉 Yay! Let's plan our date!</h2>
+<label>Date</label><input type="date" id="d" value="2026-08-15">
+<label>Time</label><input type="time" id="t" value="19:00">
+<label>Venue</label><input id="v" placeholder="Your favorite place">
+<label>Message</label><textarea id="m"></textarea>
+<button class="y" onclick="confirmDate()">Confirm ❤️</button>
+</div>
+<div id="done" class="hidden"></div>
+</div>
+<script>
+function yes(){document.getElementById('q').classList.add('hidden');document.getElementById('f').classList.remove('hidden');}
+function nope(){document.querySelector('.card').innerHTML='<h2>😊 Thanks for being honest.</h2><p>Have a wonderful day!</p>';}
+function confirmDate(){
+let d=document.getElementById('d').value,t=document.getElementById('t').value,v=document.getElementById('v').value,m=document.getElementById('m').value;
+document.getElementById('f').classList.add('hidden');
+let x=document.getElementById('done');x.classList.remove('hidden');
+x.innerHTML=`<h2>❤️ It's a Date! ❤️</h2><p><b>Date:</b> ${d}<br><b>Time:</b> ${t}<br><b>Venue:</b> ${v}</p><p>${m}</p><h3>I can't wait to see you! 🥰</h3>`;
+}
+</script></body></html>
